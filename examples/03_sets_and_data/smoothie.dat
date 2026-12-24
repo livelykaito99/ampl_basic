@@ -1,0 +1,23 @@
+# 数値は練習用の架空データ
+set FOOD := banana spinach milk yogurt;
+set NUTR := protein fiber vitamin;
+
+param total := 4;
+param share := 0.5;
+
+param cost :=
+    banana  30
+    spinach 90
+    milk    20
+    yogurt  45 ;
+
+param need :=
+    protein 10
+    fiber    4
+    vitamin 60 ;
+
+param amount:  protein  fiber  vitamin :=
+    banana        1       1      15
+    spinach       2       3      35
+    milk          3       0       2
+    yogurt        4       0       1 ;

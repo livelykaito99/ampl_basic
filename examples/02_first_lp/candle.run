@@ -1,0 +1,8 @@
+reset;
+model candle.mod;
+option solver highs;
+solve;
+
+display solve_result;
+display circle, flower, Profit;
+display Wax.slack, Labor.slack;   # 資源の余り

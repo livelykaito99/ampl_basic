@@ -1,0 +1,7 @@
+# 解答例 2: モデルは 06 のものをそのまま使い、データだけ差し替える
+reset;
+model ../../examples/06_scripting/plan.mod;
+data  ex2.dat;
+option solver highs;
+solve;
+display Profit, Make, Limit.slack, Limit.dual;

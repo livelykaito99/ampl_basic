@@ -1,0 +1,9 @@
+set ITEM  := circle flower;
+set RES   := wax labor;
+
+param profit := circle 80  flower 100;
+param avail  := wax 6000  labor 450;
+
+param use:  circle  flower :=
+    wax      60     50
+    labor     3      5 ;

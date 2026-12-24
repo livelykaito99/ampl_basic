@@ -1,0 +1,10 @@
+set SPOT := hall stairs library cafe office;
+set ROOM := R1 R2 R3 R4 R5 R6;
+
+set COVER[hall]    := R1 R2 R3 R4;
+set COVER[stairs]  := R3 R5;
+set COVER[library] := R1 R2 R5;
+set COVER[cafe]    := R4 R6;
+set COVER[office]  := R5 R6;
+
+param price := hall 5  stairs 3  library 5  cafe 4  office 3;

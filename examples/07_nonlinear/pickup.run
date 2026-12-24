@@ -1,0 +1,16 @@
+reset;
+model pickup.mod;
+data  pickup.dat;
+option solver ipopt;
+
+option solver_msg 0;
+option ipopt_options 'print_level=0';   # 反復ログを隠す
+
+# 初期点は重心にする（家の真上は sqrt の微分ができないので避ける）
+# sum を含む割り算は、sum 全体をかっこで囲む
+let X := (sum {h in HOUSE} w[h] * px[h]) / (sum {h in HOUSE} w[h]);
+let Y := (sum {h in HOUSE} w[h] * py[h]) / (sum {h in HOUSE} w[h]);
+printf "重心: (%.3f, %.3f) 距離 %.3f\n", X, Y, TotalDist;
+
+solve;
+printf "最適: (%.3f, %.3f) 距離 %.3f\n", X, Y, TotalDist;

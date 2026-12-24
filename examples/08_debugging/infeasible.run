@@ -1,0 +1,23 @@
+# わざと「解なし」になるモデルを作り、原因を調べる
+reset;
+option solver highs;
+
+var x >= 0;
+var y >= 0;
+minimize Cost: 2*x + 3*y;
+subject to Demand:   x + y >= 10;
+subject to Capacity: x + 2*y <= 8;
+
+solve;
+display solve_result;      # 変数の値を見る前に必ず確認する
+
+# 不足量を表す変数 Short を入れ、大きな罰金を付けて解き直す
+reset;
+var x >= 0;
+var y >= 0;
+var Short >= 0;
+minimize Cost: 2*x + 3*y + 1000*Short;
+subject to Demand:   x + y + Short >= 10;
+subject to Capacity: x + 2*y <= 8;
+solve;
+display x, y, Short;       # Short > 0 なら、その分だけ需要に届かない

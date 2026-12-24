@@ -1,0 +1,9 @@
+# 小数の誤差と printf の %d
+reset;
+param a := 0.1 + 0.2;
+printf "0.1 + 0.2 = 0.3 か？ %s\n", if a = 0.3 then "はい" else "いいえ";
+printf "差が 1e-9 未満か？   %s\n", if abs(a - 0.3) < 1e-9 then "はい" else "いいえ";
+
+param b := 5.9999999;
+printf "%%d で表示: %d\n", b;
+printf "round してから表示: %d\n", round(b);

@@ -1,0 +1,13 @@
+reset;
+model aquarium.mod;
+data  aquarium.dat;
+option solver highs;
+solve;
+
+printf "希望度の合計: %g\n", Happiness;
+for {j in JOB} {
+    printf "%-8s:", j;
+    # 0/1 変数は誤差を含むことがあるので「= 1」ではなく「> 0.5」で判定する
+    printf {(p,j) in OK: Assign[p,j] > 0.5} " %s", p;
+    printf "\n";
+}

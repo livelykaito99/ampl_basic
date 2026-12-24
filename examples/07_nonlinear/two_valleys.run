@@ -1,0 +1,14 @@
+# 谷が 2 つある関数: 初期点によって別の答えにたどり着く
+reset;
+option solver ipopt;
+option solver_msg 0;
+option ipopt_options 'print_level=0';
+
+var x;
+minimize F: x^4 - 3*x^2 + x;
+
+for {s in {-2, 2}} {
+    let x := s;
+    solve;
+    printf "初期点 %2d -> x = %.4f, F = %.4f\n", s, x, F;
+}

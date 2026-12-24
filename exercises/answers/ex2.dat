@@ -1,0 +1,10 @@
+set ITEM  := circle flower aroma;
+set RES   := wax labor oil;
+
+param profit := circle 80  flower 100  aroma 90;
+param avail  := wax 6000  labor 450  oil 120;
+
+param use:  circle  flower  aroma :=
+    wax      60     50     50
+    labor     3      5      3
+    oil       0      0      4 ;

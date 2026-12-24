@@ -1,0 +1,35 @@
+reset;
+
+# 1. param: 値を入れておく箱
+param temp_c;                      # 気温（摂氏）
+let temp_c := 25;
+printf "摂氏 %d 度は華氏 %.1f 度\n", temp_c, temp_c * 9 / 5 + 32;
+
+# 2. set と添字付き param
+set CITY := {"Sapporo", "Tokyo", "Naha"};
+param rain {CITY} default 0;       # 値を入れない都市は 0 になる
+let rain["Tokyo"] := 12;
+let rain["Naha"]  := 30;
+display rain;
+
+# 3. for と if
+for {c in CITY} {
+    if rain[c] >= 20 then
+        printf "%s: 傘が必要\n", c;
+    else if rain[c] > 0 then
+        printf "%s: 折りたたみ傘\n", c;
+    else
+        printf "%s: 傘は不要\n", c;
+}
+
+# 4. 集計は for を使わず 1 行で書ける
+printf "合計 %d mm, 最大 %d mm\n", sum {c in CITY} rain[c], max {c in CITY} rain[c];
+
+# 5. repeat: 条件を満たす間くり返す（貯金が 2 倍を超えるのは何年後か）
+param money default 100;
+param year  default 0;
+repeat while money < 200 {
+    let money := money * 1.05;
+    let year  := year + 1;
+}
+printf "年利 5%% なら %d 年後に %.1f 万円\n", year, money;

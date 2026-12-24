@@ -1,0 +1,27 @@
+reset;
+model plan.mod;
+data  plan.dat;
+option solver highs;
+option solver_msg 0;              # ソルバーのメッセージを隠す
+
+# --- 潜在価格: 資源が 1 単位増えると利益はいくら増えるか ---
+solve;
+display Limit.dual;
+
+# --- 作業時間を変えながら解き直し、CSV に保存する ---
+param out symbolic := "result.csv";
+printf "labor,circle,flower,profit,dual\n" > (out);
+
+for {h in 250..650 by 50} {
+    let avail["labor"] := h;
+    solve;
+    if solve_result = "solved" then {
+        printf "%d,%.2f,%.2f,%.1f,%.3f\n",
+            h, Make["circle"], Make["flower"], Profit, Limit["labor"].dual >> (out);
+        printf "作業 %3d 分 -> 利益 %8.1f 円 (1 分の価値 %6.3f 円)\n",
+            h, Profit, Limit["labor"].dual;
+    }
+    else
+        printf "作業 %d 分: %s\n", h, solve_result;
+}
+close (out);                      # ファイルを閉じて書き込みを確定する

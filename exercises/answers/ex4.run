@@ -1,0 +1,27 @@
+# 解答例 4: 予算内で電波の届く教室数を最大にする
+reset;
+set SPOT;
+set ROOM;
+set COVER {SPOT} within ROOM;
+param price {SPOT} > 0;
+param budget >= 0;
+
+var Open {SPOT} binary;
+var Served {ROOM} binary;           # 教室に電波が届くなら 1
+
+maximize Rooms: sum {r in ROOM} Served[r];
+subject to Link {r in ROOM}:
+    Served[r] <= sum {s in SPOT: r in COVER[s]} Open[s];
+subject to Budget:
+    sum {s in SPOT} price[s] * Open[s] <= budget;
+
+data ../../examples/05_binary/wifi.dat;
+option solver highs;
+option solver_msg 0;
+for {b in 3..9} {
+    let budget := b;
+    solve;
+    printf "予算 %d 万円: %d 教室 (", b, round(Rooms);
+    printf {s in SPOT: Open[s] > 0.5} " %s", s;
+    printf " )\n";
+}

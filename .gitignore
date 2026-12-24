@@ -1,0 +1,6 @@
+.DS_Store
+.vscode/
+*.sol
+*.log
+*.csv
+*.lic

@@ -1,0 +1,11 @@
+reset;
+model smoothie.mod;
+data  smoothie.dat;
+option solver highs;
+solve;
+
+display Cost;
+display Use;
+display {n in NUTR} (need[n], sum {f in FOOD} amount[f,n] * Use[f]);   # 必要量と実績
+
+expand Nutrition["fiber"];   # 添字が展開された実際の式を確認する

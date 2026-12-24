@@ -1,0 +1,19 @@
+reset;
+model wifi.mod;
+data  wifi.dat;
+option solver highs;
+
+solve;
+printf "\n[1] 論理条件あり: 費用 %g\n", Cost;
+display {s in SPOT: Open[s] > 0.5} price[s];
+
+drop Relay;            # 制約を一時的に外す（restore Relay; で戻る）
+solve;
+printf "\n[2] 論理条件なし: 費用 %g\n", Cost;
+display {s in SPOT: Open[s] > 0.5} price[s];
+
+restore Relay;
+option relax_integrality 1;   # 0/1 条件を 0 以上 1 以下にゆるめる
+solve;
+printf "\n[3] 連続緩和: 費用 %g\n", Cost;
+display Open;

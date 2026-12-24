@@ -1,0 +1,18 @@
+# 解答例 3: 図書館カウンターのシフト（1 回の勤務は連続する 2 コマ）
+reset;
+param T := 6;                       # コマ数
+param need {1..T};
+var Start {1..T-1} integer >= 0;    # t コマ目から勤務を始める人数
+
+minimize People: sum {t in 1..T-1} Start[t];
+subject to Cover {t in 1..T}:
+    sum {s in max(1,t-1)..min(T-1,t)} Start[s] >= need[t];
+
+data;
+param need := 1 2  2 3  3 5  4 4  5 3  6 1;
+model;
+
+option solver highs;
+solve;
+display People, Start;
+display {t in 1..T} (need[t], Cover[t].body);

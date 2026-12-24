@@ -1,0 +1,5 @@
+param: HOUSE:  px  py  w :=
+    A           0   0   3
+    B           8   1   2
+    C           6   7   4
+    D           1   6   2 ;

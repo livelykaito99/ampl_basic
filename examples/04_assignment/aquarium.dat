@@ -1,0 +1,13 @@
+set PERSON := Aoi Ren Yui Sota Mio;
+set JOB := feed guide clean;           # えさやり、館内案内、水槽の掃除
+
+set NG := (Ren, feed) (Mio, clean);
+
+param need := feed 2  guide 2  clean 1;
+
+param like:  feed  guide  clean :=
+    Aoi       5      3      1
+    Ren       5      2      4
+    Yui       4      4      2
+    Sota      2      3      5
+    Mio       3      1      5 ;

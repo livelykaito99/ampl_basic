@@ -1,0 +1,17 @@
+# 解答例 1: 偶数なら 2 で割り、奇数なら 3 倍して 1 を足す
+reset;
+param x;
+param step;
+param top;
+for {s in {6, 7, 27}} {
+    let x := s;
+    let step := 0;
+    let top := s;
+    repeat while x <> 1 {
+        if x mod 2 = 0 then let x := x / 2;
+        else let x := 3 * x + 1;
+        let step := step + 1;
+        let top := max(top, x);
+    }
+    printf "%d: %d 回で 1 に到達, 途中の最大値 %d\n", s, step, top;
+}
